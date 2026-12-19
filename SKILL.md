@@ -19,7 +19,9 @@ Establish these 4 decisions with the user before generating media:
 1. **Identity & Separation**: Company Brand Ident vs Personal Brand Ident. Create a dedicated project folder; never reuse signature scenes across different brands.
 2. **Exact Wordmark**: Confirm final typography verbatim (e.g., English-only vs bilingual; whether personal name appears).
 3. **Logo / Letter Silhouette**: Lock the exact single-stroke or monogram geometry first (fillet smoothness, proportions, breathing gaps). If designing a new monogram, present 2–3 clean vector options before generating scenes.
-4. **3D Hero Finish**: Confirm photorealistic material direction upfront (e.g., Blender brushed titanium / lacquer metal, or Flow photoreal natural sculpture such as dark alpine granite snow + cold seawater). Avoid fantasy/neon glow unless explicitly requested.
+4. **Hero Reveal Finish**: Confirm visual finish upfront — **3D modeling is optional, not mandatory**:
+   - **Official Vector / Gradient Lockup (Recommended for clean tech/iconic marks & 4.5s stingers)**: Render the final brand mark directly from the **exact same vector Bezier geometry** as the drawn white outline (official gradient fill + subtle radial ambient glow + diagonal light sheen). Achieves **zero-pixel-shift morphing** (color fills straight inside the white outline) and crisp 60fps output in seconds with zero AI artifacts.
+   - **Photoreal 3D Hero (Blender or Flow)**: Brushed titanium/lacquer metal in Blender, or photoreal natural sculpture (e.g., dark alpine granite snow + cold seawater) in Flow. Avoid fantasy/neon glow unless explicitly requested.
 
 ## Phase 2: Centered Silhouette Guide & Match-Cut Media
 
@@ -52,11 +54,14 @@ Establish these 4 decisions with the user before generating media:
    - Do **not** add cut zoom-punches (`apply_beat_punch`) or exposure flashes on cuts or on the boom reveal. Keep framing rock-steady like Apple / Braun / Arc'teryx cinema.
 2. **Pure White Line from Frame 1**:
    - Draw in crisp pure white `(255, 255, 255)` with subtle soft white glow from `0.00s` to the hero dissolve. Do not shift the line to cyan/blue unless the brand explicitly requests a colored glow.
-   - Follow natural, anchored stroke order (e.g., for `B`: left straight spine rises upward first during shots 1–2, then upper & lower semi-circles sweep out **simultaneously** from anchored spine/waist points through the remaining shots and quick sweep — never start a stroke floating detached in mid-air).
-3. **Unified Coordinate Anchor (Mandatory Pre-Render Check)**:
+   - Follow natural, anchored stroke order:
+     - Asymmetric letters (e.g., `B`): left straight spine rises upward first, then upper & lower semi-circles sweep out **simultaneously** from anchored spine/waist points — never start a stroke floating detached in mid-air.
+     - Symmetrical emblems/stars (e.g., 4-pointed star): draw all quadrants in **4-way mirror symmetry** simultaneously from cardinal apexes so arcs meet cleanly on the horizontal tips.
+3. **Unified Coordinate Anchor & Full-Scale Stinger Parity (Mandatory Pre-Render Check)**:
    - Keep ONE fixed `(cx, cy, target_h)` for the white outline across the entire film.
-   - Adjust the 3D hero framing (`scale`, `x_shift`, `y_shift` with soft black edge feathering) so its centerline lands **pixel-for-pixel** under the same white outline, while leaving clean black margin at the bottom (`y ≈ 925–935` on 1080p) for the wordmark with zero overlap.
-   - Before rendering video, generate and inspect a **9-panel static overlay contact sheet** (all 8 clips + framed 3D hero with the white wireframe drawn on top) via `read_file`.
+   - If using a 3D hero video, adjust its framing (`scale`, `x_shift`, `y_shift` with soft black edge feathering) so its centerline lands **pixel-for-pixel** under the white outline. If using an **official vector/gradient lockup**, reuse the exact same Bezier curve parameters so the brand color fills straight inside the outline with zero pixel shift.
+   - Keep the **4.5s standalone stinger** at the **exact same full scale and anchor** as the drawn outline in the 25s film (do not shrink the emblem into a small icon), with generous black margin above the wordmark (`y ≈ 920–935` on 1080p) and zero element overlap during entrance motion.
+   - Before rendering video, generate and inspect a **9-panel static overlay contact sheet** (all 8 clips + hero with the white wireframe drawn on top) via `read_file`.
 
 ## Phase 5: Render, Visual QA & Delivery
 
