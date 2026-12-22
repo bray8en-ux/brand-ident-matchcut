@@ -38,7 +38,10 @@ Turns a single letter, monogram, or brand emblem into two production-ready video
 | **"Frozen player" dead pause before climax** | Detects exact musical boom timestamps programmatically from PCM audio and caps the pre-boom black breath at **~0.8s** (never 3–4s). |
 | **Misaligned outline-to-logo jump** | Locks ONE coordinate anchor `(cx, cy, target_h)` across all 8 clips, outline, and hero — verified with a mandatory **9-panel overlay QA sheet** before rendering. Official vector endings reuse the exact Bezier curves for **zero-pixel-shift** morphing. |
 | **Detached stroke order & blue tint drift** | Pure white `(255, 255, 255)` from frame 1; anchored stroke order (spine-then-twin-loops for letters like `B`, 4-way mirror symmetry for emblems like `✦`). |
-| **Google Flow CLI failures** | Built-in rules for Windows proxy env vars, single-profile sequential execution, `nano2` + `omni-1.2-flash` + Pro `1080p` upscaling. |
+| **Forced / artificial-looking AI logos** | **T0/T1/T2 Logo Tiering**: direct silhouette for natural geometry (T0), underlying natural symmetry like 6-fold nature for complex marks (T1), and dual-ring layered reveal for intricate crests (T2). |
+| **Cracked rings & invisible white strokes** | Replaces `PIL.ImageDraw.line` rings with **sub-pixel NumPy SDF arcs** + `2048px` supersampled masks, paired with cinema vignette dimming and soft drop shadows. |
+| **24→30fps pulldown stutter & frozen tails** | Resamples 24fps Flow clips with `minterpolate=fps=60:mi_mode=blend`, caps every shot at `<= 3.1s`, and renders true **60fps** masters. |
+| **Google Flow CLI failures & credit waste** | Built-in rules for Windows proxy env vars, single-profile sequential execution, **0-credit stills QA before video spend**, multi-account resume (`--profile`), project reuse, and `upscale --out`. |
 
 ### Quick Install
 Copy this folder into your agent's skills directory:
@@ -71,7 +74,10 @@ Then simply ask your agent to make a **Brand Ident**, **visual match-cut promo**
 | **爆点前黑屏太久，像卡住了** | 用脚本直接解析音频波形锁定毫秒级重音爆点（`T_BOOM`），把爆点前的黑屏呼吸严格压缩到 **0.8 秒左右**。 |
 | **线条与结尾主标错位、重影** | 全片锁定唯一中轴坐标，渲染前强制输出 **9 宫格叠加质检图**；官方矢量落版直接复用同源贝塞尔曲线，实现**零像素位移**原地填色点亮。 |
 | **画线笔顺怪异、起笔悬空、线条发蓝** | 第 1 帧起全程纯白画线，按字形走自然锚定笔顺（如 `B` 先立竖脊再双弧同步，星标四向镜像同步）。 |
-| **Google Flow CLI 代理与锁冲突** | 内置 Windows 三代理变量、单 profile 串行防锁、`nano2` + `omni-1.2-flash` 与 Pro `1080p` 放大参数规范。 |
+| **AI 硬凹复杂 Logo，一眼假** | **T0/T1/T2 选标分级**：极简几何直接同构（T0），复杂对称标改拍自然对称规律如六重对称（T1），复杂校徽走“慢外圆→慢内圆→快显内标”双环分层（T2）。 |
+| **PIL 圆环出现裂缝、亮底白线隐身** | 改用 **亚像素 NumPy SDF 数学圆环** + `2048px` 超采样连续遮罩，叠加电影压暗晕影与柔和暗投影。 |
+| **24→30fps 抽帧顿挫、尾帧卡死** | 强制 `minterpolate=fps=60:mi_mode=blend` 补帧，单镜严格 `≤ 3.1s`，全程真 **60fps** 输出。 |
+| **Google Flow CLI 报错与白烧积分** | 内置 Windows 三代理变量、单 profile 串行防锁、**0 积分审完静帧再烧视频积分**、多账号断点续跑与 `upscale --out` 规范。 |
 
 ### 快速安装
 将本仓库克隆到你的 Agent 技能目录即可生效：
